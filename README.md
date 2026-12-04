@@ -57,6 +57,15 @@ UDocs is built from a Rust `serve` backend, a Next.js console, a Tauri desktop c
 
 ## Changelog
 
+### 2026-12 — Website editor refinements & pricing
+
+- Professional pricing updated to 98 CNY.
+- Image blocks now support caption position (top/bottom) and heading style (H2/H3/H4), defaulting to top + H3.
+- Footer link label and URL are grouped into one property cell.
+- Custom code blocks show a title placeholder instead of previewing code in the editor.
+- The English site now includes the WeChat group QR image block.
+- Website editor height now follows the available shell height without an extra Puck portal scroll area.
+
 ### 2026-12 — Phase 5: Multilingual & site delivery
 
 - Multilingual authoring docs and localized site clone/export.
