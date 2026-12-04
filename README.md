@@ -18,6 +18,7 @@ Instead of writing help pages by hand, you import your product context, let UDoc
 - **Static site export & publishing** — export a self-hostable documentation site (single `docs.css` + `docsify.min.js`, optional `sitemap.xml`, `robots.txt`, `_headers`), publish to CDN or a custom domain.
 - **Multilingual & localized sites** — author and export localized documentation sites.
 - **SDD-friendly workflow** — archive requirements and re-parse SDD requirement context while keeping stable item IDs.
+- **Zentao project integration** — create a project directly from a Zentao product, sync all product requirements (API 1.0/2.0 compatible), and use the latest requirement snapshot whenever the outline is generated or regenerated.
 - **Platform & team features** — account and project management, role-isolated admin console, professional licensing, and batch exploration.
 
 ## Download UDocs Desktop
@@ -56,6 +57,17 @@ UDocs is built from a Rust `serve` backend, a Next.js console, a Tauri desktop c
 - A local Chrome/Chromium installation for browser-based UI exploration
 
 ## Changelog
+
+### 2026-12 — Zentao project integration (vNext)
+
+- The Zentao project form now follows the requested layout: URL on its own row, the managed-directory hint directly below it, username and password side by side, then the product name.
+- Verified against the live Zentao instance with 16 synced requirements and a generated behavior-first outline; regeneration preserved manual nodes and stable node IDs.
+- Projects can now use either a local project directory (default) or a Zentao product as their source.
+- Zentao projects are created from the product name, with automatic pinyin-based project codes (`<product_pinyin>_<UDocs project ID>`) and a managed directory under `~/udocs/projects`.
+- The Zentao adapter supports API 1.0 and 2.0, prefers 2.0 when available, and falls back to 1.0 without treating authentication failures as version fallback.
+- Credentials are encrypted at rest; the API exposes only a username mask and integration summary.
+- Generating or regenerating an outline syncs every current product requirement first and keeps the existing outline unchanged when synchronization fails.
+- Requirement snapshots are written atomically under `requirements/zentao/`, with stable UDocs IDs across syncs.
 
 ### 2026-12 — Website editor refinements & pricing
 
