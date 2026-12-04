@@ -33,7 +33,7 @@ Get the latest installers from **[GitHub Releases](https://github.com/aaronchen2
 
 Each `.zip` contains the platform installer. Windows and macOS builds are desktop apps; the Linux package is a `.deb` for Debian-based distributions.
 
-> The current release ships **0.1.4 on Windows** and **0.1.3 on macOS/Linux**. See the release notes for SHA-256 checksums.
+> The current release ships **0.1.5 on Windows, macOS, and Linux**.
 
 ## How It Works
 
@@ -59,6 +59,8 @@ UDocs is built from a Rust `serve` backend, a Next.js console, a Tauri desktop c
 
 ### 2026-12 — Website editor refinements & pricing
 
+- UDocs 0.1.5 installers published for Windows x64, macOS Apple Silicon, macOS Intel, and Linux amd64.
+- Chinese and English documentation sites republished with the 98 CNY pricing.
 - Professional pricing updated to 98 CNY.
 - Image blocks now support caption position (top/bottom) and heading style (H2/H3/H4), defaulting to top + H3.
 - Footer link label and URL are grouped into one property cell.
