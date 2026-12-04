@@ -1,94 +1,91 @@
-# udocs.net
+# UDocs — AI Help Documentation Generator for Software Products
 
-**中文** | [English](README.en.md)
+**English** | [中文](README.zh.md)
 
-## 访问地址
+[Website (English)](https://en.udocs.net) · [Website (Chinese)](https://cn.udocs.net) · [Download](https://github.com/aaronchen2k/udocs.net/releases/latest) · [Changelog](#changelog)
 
-- 中文站：https://cn.udocs.net
-- 英文站：https://en.udocs.net
+UDocs is a local, single-user **help center and user guide generator** for software products. It turns product knowledge — documents, source code, and live UI exploration — into structured, publishable documentation.
 
-## 工具说明
+Instead of writing help pages by hand, you import your product context, let UDocs extract a **module / function / scenario** outline, explore the real product UI in a controlled browser, and generate help chapters with AI. The result is a standalone static documentation site you can host anywhere.
 
-UDocs 是一个本地单用户帮助文档生成工具，面向软件产品把“功能说明”变成结构化、可发布的帮助文档。
+## Key Features
 
-它的核心流程是：
+- **Import product context** — read docs, code, and related materials from your project directory.
+- **Outline generation** — extract a three-level structure (module → function → scenario) into an editable documentation outline.
+- **Browser-based UI exploration** — drive a local controlled Chrome/Chromium session to walk through the product UI, recording sanitized intent traces and screenshot evidence.
+- **AI help chapters** — generate documentation for each function and scenario node from context + exploration evidence, then refine with an AI assistant.
+- **Markdown-first editing** — node content is stored as Markdown, with visual editing, version checks, and Docsify preview.
+- **Static site export & publishing** — export a self-hostable documentation site (single `docs.css` + `docsify.min.js`, optional `sitemap.xml`, `robots.txt`, `_headers`), publish to CDN or a custom domain.
+- **Multilingual & localized sites** — author and export localized documentation sites.
+- **SDD-friendly workflow** — archive requirements and re-parse SDD requirement context while keeping stable item IDs.
+- **Platform & team features** — account and project management, role-isolated admin console, professional licensing, and batch exploration.
 
-1. **导入资料**：从项目目录读取文档、代码和相关资料，形成待萃取的产品上下文。
-2. **萃取与建目录**：把产品资料抽取为“模块 / 功能 / 场景”三级结构，生成可编辑的文档大纲。
-3. **浏览器探索**：通过受控本机浏览器实际走查产品界面，自动或半自动记录探索过程与截图证据。
-4. **生成章节**：结合资料、探索意图流和截图，为功能与场景节点生成帮助文档章节，并支持 AI 助手润色与对话。
-5. **编辑与预览**：节点正文以 Markdown 为唯一数据源，在控制台内可视化编辑、版本管理和 Docsify 预览。
-6. **发布导出**：导出可独立托管的静态站点，发布到 CDN 或自定义域名；可选启用 Puck 可视化首页构建项目网站。
+## Download UDocs Desktop
 
-技术上，UDocs 由 Rust `serve` 服务、Next.js 控制台、Tauri 桌面客户端、`agent-runner` 执行代理和 `platform` 平台端组成。Rust 端同时提供 REST、实时进度、文档站点、发布与内嵌控制台静态资源，整体按“单二进制运行时”方向收敛。
+Get the latest installers from **[GitHub Releases](https://github.com/aaronchen2k/udocs.net/releases/latest)**:
 
-## 开发过程与功能演进
+| Platform | Installer |
+| --- | --- |
+| Windows (x64) | `UDocs_x64-setup.exe.zip` |
+| macOS (Apple Silicon) | `UDocs_aarch64.dmg.zip` |
+| macOS (Intel) | `UDocs_x64.dmg.zip` |
+| Linux (amd64, Debian/Ubuntu) | `UDocs_amd64.deb.zip` |
 
-### 阶段一：Rust 单二进制架构重写（2026-10）
+Each `.zip` contains the platform installer. Windows and macOS builds are desktop apps; the Linux package is a `.deb` for Debian-based distributions.
 
-- 制定 Rust 单二进制重写计划，把服务能力收敛到 `serve/` 下的 Rust workspace。
-- 按边界拆分 `udocs-config`、`udocs-db`、`udocs-domain`、`udocs-browser`、`udocs-migration` 等模块，`serve/src` 保留应用编排层。
-- 确立 debug 只启动 Rust 服务、UI 用 `next dev` 的本地开发方式；release 构建嵌入静态 UI。
+> The current release ships **0.1.4 on Windows** and **0.1.3 on macOS/Linux**. See the release notes for SHA-256 checksums.
 
-### 阶段二：文档创作与浏览器探索能力成型（2026-11 上旬）
+## How It Works
 
-- 文档作者工作台、文档 AI 助手、文档节点创作、浏览器探索代理等能力陆续落地。
-- 目录生成支持“首页 + 模块 + 功能 + 场景”结构，文档内容落到项目目录的 `udocs-docs/`，与项目原有 `docs/` 分离。
-- 节点正文采用 Markdown 数据源与 Tiptap 可视化编辑，支持并发冲突检测、按层级生成和草稿提案。
-- 受控浏览器基于本机 Chrome/Chromium 与 CDP，支持生命周期管理、页面动作、截图快照和登录态判断。
-- 浏览器录制支持开始、暂停、恢复、停止、取消，事件脱敏后配合截图形成章节证据。
-- 自动探索按 `ui-draft`、`ui-implementation`、`help-document` 三阶段顺序执行，阶段状态持久化并可暂停接管。
+1. **Import** — load product documentation, code, and materials into a product context.
+2. **Extract & outline** — build an editable module / function / scenario outline.
+3. **Explore** — walk the product UI in a controlled browser and capture evidence.
+4. **Generate** — write help chapters per function/scenario with AI assistance.
+5. **Edit & preview** — edit Markdown in a visual editor with Docsify preview.
+6. **Publish** — export a standalone static site and publish to CDN or your domain.
 
-### 阶段三：AI 探索代理与模型/工具链打通（2026-11 中旬）
+## Architecture
 
-- 引入 Codex 探索入口，通过 mission/goal 规划、评判与证据留存驱动自动探索。
-- 对接 Codex Streamable HTTP MCP，把受控浏览器动作通过桥接暴露给模型，并记录脱敏后的意图流。
-- 模型配置支持多 Provider、Base URL、API Key 加密、默认模型解析和多模态参数。
-- 增加二进制与前端制品保护，完善发布制品的可交付性。
-- 探索从多代理协作逐步收敛为单 Agent 循环，降低复杂度并提升可恢复性（2026-11-24）。
-- 增加显示休眠韧性（display sleep resilience）等运行稳定性能力。
+UDocs is built from a Rust `serve` backend, a Next.js console, a Tauri desktop client, an `agent-runner` execution agent, and a `platform` service. The Rust side serves REST APIs, real-time progress, documentation sites, publishing, and embedded console assets, converging toward a single-binary runtime.
 
-### 阶段四：文档站点、发布与平台化（2026-11 下旬）
+## System Requirements
 
-- 文档站点支持 Docsify 预览与静态导出；导出产物包含单文件 `assets/docs.css`、`assets/docsify.min.js`，可选生成 `sitemap.xml`、`robots.txt` 和 `_headers`。
-- 增加文档/博客主题模板，博客拥有独立首页、文章页、分类筛选与 SEO 能力。
-- 文档发布接入 CDN，随后增加自定义域名证书能力。
-- 平台端落地邮箱账户与项目管理、管理员独立管理台、角色与路由隔离。
-- 平台存储迁移到 PostgreSQL 18，并引入安全存储与 Tauri 设备签名方案。
-- 专业版授权与批量探索能力落地。
-- 明确“场景（scenario）”术语体系，统一产品与文档中的层级命名。
-- 需求归档能力整合，支持从 SDD 需求上下文重新解析并保持稳定条目 ID。
+- **Windows 10/11 (x64)**
+- **macOS 12+** (Apple Silicon or Intel)
+- **Linux** with Debian/Ubuntu-compatible package management (amd64)
+- A local Chrome/Chromium installation for browser-based UI exploration
 
-### 阶段五：多语言与站点交付增强（2026-12）
+## Changelog
 
-- 推进多语言创作文档（add-multilingual-authoring-docs）。
-- 增加定价、下载与 Beta 内容（add-pricing-download-beta-content）。
-- 增加本地化站点克隆与导出（add-localized-site-clone-and-export）。
-- 增加截图刷新试用（add-screenshot-refresh-trial）。
-- 增加 Tauri 设备密钥签名（add-tauri-device-key-signature）。
-- 统一 API 错误本地化（standardize-api-error-localization）。
-- 上线中文站 https://cn.udocs.net 与英文站 https://en.udocs.net。
-- 移动端站点导航适配：窄屏自动换行，导航链接不再截断，语言切换保持右对齐。
+### 2026-12 — Phase 5: Multilingual & site delivery
 
-## 功能与更新记录
+- Multilingual authoring docs and localized site clone/export.
+- Pricing, download, and beta content.
+- Screenshot refresh trial and Tauri device-key signature.
+- Standardized API error localization.
+- Chinese site https://cn.udocs.net and English site https://en.udocs.net.
+- Mobile site navigation: narrow screens wrap instead of truncating, language switcher stays right-aligned.
 
-重大的特性与功能更新统一记录在这里，便于回溯产品演进和按版本汇总。新条目写在最上方，格式：
+### 2026-11 — Documentation sites, publishing & platform
 
-```
-- YYYY-MM-DD vX.Y.Z 标题：一句话说明本次特性/功能变化。
-```
+- Docsify preview and static export with standalone assets, `sitemap.xml`, `robots.txt`, `_headers`.
+- Documentation/blog themes with SEO support.
+- CDN publishing and custom-domain certificates.
+- Platform accounts, project management, admin console, PostgreSQL 18 storage, device signatures.
+- Professional licensing and batch exploration.
 
-版本号以实际发布计划或制品配置为准；尚未确定发布版本时先写 `vNext`，发布前统一替换。早期条目未记录版本号，自 2026-12-04 起按版本标签记录，发布时可按版本对比和汇总。
+### 2026-10 — Rust single-binary architecture rewrite
 
-### 记录
+- Consolidated service capabilities into a Rust workspace under `serve/`.
+- Split `udocs-config`, `udocs-db`, `udocs-domain`, `udocs-browser`, `udocs-migration` modules.
 
-- 2026-12-04 v0.1.4 桌面安装包发布：Windows 0.1.4 与 macOS/Linux 0.1.3 安装包上传 GitHub Release，并新增英文 README（README.en.md）。
-- 2026-12-04 vNext 站点移动端导航：窄屏导航自动换行避免单字截断，English 语言切换保持右对齐。
-- 2026-12-03 站点上线：中文站 https://cn.udocs.net 与英文站 https://en.udocs.net 对外可访问。
-- 2026-12-03 多语言与本地化：推进多语言创作文档与本地化站点克隆导出能力。
-- 2026-11-24 探索收敛：自动探索从多代理协作收敛为单 Agent 循环。
-- 2026-11-19 平台化：平台账户/项目管理、PostgreSQL 18 存储与设备签名方案落地。
-- 2026-11-13 发布与授权：CDN 文档发布、专业版授权与批量探索上线。
-- 2026-11-10 探索三阶段：自动探索按 UI 草稿、UI 实现、帮助文档三阶段执行。
-- 2026-11-06 创作与探索：文档作者工作台、文档 AI 助手、节点创作和浏览器探索代理成型。
-- 2026-10-19 架构重写：启动 Rust 单二进制架构重写，统一服务、文档站点与控制台运行时。
+## Links
+
+- English site: https://en.udocs.net
+- Chinese site: https://cn.udocs.net
+- Releases / downloads: https://github.com/aaronchen2k/udocs.net/releases
+- CDN manifest: http://cdn.udocs.net/tools/manifest.json
+
+## Feedback & Issues
+
+Found a bug or want a feature? Open an issue at https://github.com/aaronchen2k/udocs.net/issues.
