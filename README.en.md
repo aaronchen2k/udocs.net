@@ -1,0 +1,91 @@
+# UDocs — AI Help Documentation Generator for Software Products
+
+**English** | [中文](README.md)
+
+[Website (English)](https://en.udocs.net) · [Website (Chinese)](https://cn.udocs.net) · [Download](https://github.com/aaronchen2k/udocs.net/releases/latest) · [Changelog](#changelog)
+
+UDocs is a local, single-user **help center and user guide generator** for software products. It turns product knowledge — documents, source code, and live UI exploration — into structured, publishable documentation.
+
+Instead of writing help pages by hand, you import your product context, let UDocs extract a **module / function / scenario** outline, explore the real product UI in a controlled browser, and generate help chapters with AI. The result is a standalone static documentation site you can host anywhere.
+
+## Key Features
+
+- **Import product context** — read docs, code, and related materials from your project directory.
+- **Outline generation** — extract a three-level structure (module → function → scenario) into an editable documentation outline.
+- **Browser-based UI exploration** — drive a local controlled Chrome/Chromium session to walk through the product UI, recording sanitized intent traces and screenshot evidence.
+- **AI help chapters** — generate documentation for each function and scenario node from context + exploration evidence, then refine with an AI assistant.
+- **Markdown-first editing** — node content is stored as Markdown, with visual editing, version checks, and Docsify preview.
+- **Static site export & publishing** — export a self-hostable documentation site (single `docs.css` + `docsify.min.js`, optional `sitemap.xml`, `robots.txt`, `_headers`), publish to CDN or a custom domain.
+- **Multilingual & localized sites** — author and export localized documentation sites.
+- **SDD-friendly workflow** — archive requirements and re-parse SDD requirement context while keeping stable item IDs.
+- **Platform & team features** — account and project management, role-isolated admin console, professional licensing, and batch exploration.
+
+## Download UDocs Desktop
+
+Get the latest installers from **[GitHub Releases](https://github.com/aaronchen2k/udocs.net/releases/latest)**:
+
+| Platform | Installer |
+| --- | --- |
+| Windows (x64) | `UDocs_x64-setup.exe.zip` |
+| macOS (Apple Silicon) | `UDocs_aarch64.dmg.zip` |
+| macOS (Intel) | `UDocs_x64.dmg.zip` |
+| Linux (amd64, Debian/Ubuntu) | `UDocs_amd64.deb.zip` |
+
+Each `.zip` contains the platform installer. Windows and macOS builds are desktop apps; the Linux package is a `.deb` for Debian-based distributions.
+
+> The current release ships **0.1.4 on Windows** and **0.1.3 on macOS/Linux**. See the release notes for SHA-256 checksums.
+
+## How It Works
+
+1. **Import** — load product documentation, code, and materials into a product context.
+2. **Extract & outline** — build an editable module / function / scenario outline.
+3. **Explore** — walk the product UI in a controlled browser and capture evidence.
+4. **Generate** — write help chapters per function/scenario with AI assistance.
+5. **Edit & preview** — edit Markdown in a visual editor with Docsify preview.
+6. **Publish** — export a standalone static site and publish to CDN or your domain.
+
+## Architecture
+
+UDocs is built from a Rust `serve` backend, a Next.js console, a Tauri desktop client, an `agent-runner` execution agent, and a `platform` service. The Rust side serves REST APIs, real-time progress, documentation sites, publishing, and embedded console assets, converging toward a single-binary runtime.
+
+## System Requirements
+
+- **Windows 10/11 (x64)**
+- **macOS 12+** (Apple Silicon or Intel)
+- **Linux** with Debian/Ubuntu-compatible package management (amd64)
+- A local Chrome/Chromium installation for browser-based UI exploration
+
+## Changelog
+
+### 2026-12 — Phase 5: Multilingual & site delivery
+
+- Multilingual authoring docs and localized site clone/export.
+- Pricing, download, and beta content.
+- Screenshot refresh trial and Tauri device-key signature.
+- Standardized API error localization.
+- Chinese site https://cn.udocs.net and English site https://en.udocs.net.
+- Mobile site navigation: narrow screens wrap instead of truncating, language switcher stays right-aligned.
+
+### 2026-11 — Documentation sites, publishing & platform
+
+- Docsify preview and static export with standalone assets, `sitemap.xml`, `robots.txt`, `_headers`.
+- Documentation/blog themes with SEO support.
+- CDN publishing and custom-domain certificates.
+- Platform accounts, project management, admin console, PostgreSQL 18 storage, device signatures.
+- Professional licensing and batch exploration.
+
+### 2026-10 — Rust single-binary architecture rewrite
+
+- Consolidated service capabilities into a Rust workspace under `serve/`.
+- Split `udocs-config`, `udocs-db`, `udocs-domain`, `udocs-browser`, `udocs-migration` modules.
+
+## Links
+
+- English site: https://en.udocs.net
+- Chinese site: https://cn.udocs.net
+- Releases / downloads: https://github.com/aaronchen2k/udocs.net/releases
+- CDN manifest: http://cdn.udocs.net/tools/manifest.json
+
+## Feedback & Issues
+
+Found a bug or want a feature? Open an issue at https://github.com/aaronchen2k/udocs.net/issues.
