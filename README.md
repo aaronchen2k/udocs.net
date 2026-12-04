@@ -60,6 +60,9 @@ UDocs is built from a Rust `serve` backend, a Next.js console, a Tauri desktop c
 
 ### 2026-12 — Zentao project integration (vNext)
 
+- The project overview now reads Zentao products and requirements live from the Zentao API, showing the product, API version, account mask, sync status, and requirement list; local projects still read from disk. Zentao projects automatically recreate their managed directories when local disk content is missing. API failures keep the overview usable and show a targeted error.
+- Every server-side outbound HTTP request is recorded in `~/udocs/logs/outbound.log` with request/response status and elapsed time. URLs are redacted for userinfo and token/password query values; request bodies, response bodies, and auth headers are never logged.
+- Added a forward-only schema repair for early `project_integration` tables, restoring the project list and paginated project endpoints on upgraded databases.
 - The Zentao project form now follows the requested layout: URL on its own row, the managed-directory hint directly below it, username and password side by side, then the product name.
 - Verified against the live Zentao instance with 16 synced requirements and a generated behavior-first outline; regeneration preserved manual nodes and stable node IDs.
 - Projects can now use either a local project directory (default) or a Zentao product as their source.
