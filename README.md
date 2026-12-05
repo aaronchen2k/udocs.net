@@ -58,6 +58,10 @@ UDocs is built from a Rust `serve` backend, a Next.js console, a Tauri desktop c
 
 ## Changelog
 
+### 2026-12-05 — Download page version update (v0.1.6)
+
+- Updated the version shown for all four platforms on the Chinese and English download pages from `0.1.0 Beta` to `0.1.6 Beta`, then republished the complete sites.
+
 ### 2026-12-05 — Sidebar hierarchy indentation (v0.1.6)
 
 - Nested documentation sidebar levels now indent progressively at 32, 48, and 64 pixels, keeping deep outline sections visually distinct instead of aligning like siblings.
