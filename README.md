@@ -58,13 +58,19 @@ UDocs is built from a Rust `serve` backend, a Next.js console, a Tauri desktop c
 
 ## Changelog
 
+### 2026-12-05 — Website Zentao capability copy (vNext)
+
+- The Chinese and English homepage “Read project materials” feature now mentions reading requirements from the Zentao project management system; the FAQ now asks which project management and SDD tools are supported and lists Zentao alongside OpenSpec, Spec Kit, Comet, and Superpowers. Both sites were republished to cn.udocs.net and en.udocs.net.
+
 ### 2026-12 — Zentao project integration (vNext)
 
 - The project overview now reads Zentao products and requirements live from the Zentao API, showing the product, API version, account mask, sync status, and requirement list; local projects still read from disk. Zentao projects automatically recreate their managed directories when local disk content is missing. API failures keep the overview usable and show a targeted error.
 - Every server-side outbound HTTP request is recorded in `~/udocs/logs/outbound.log` with request/response status and elapsed time. URLs are redacted for userinfo and token/password query values; request bodies, response bodies, and auth headers are never logged.
 - Added a forward-only schema repair for early `project_integration` tables, restoring the project list and paginated project endpoints on upgraded databases.
 - The Zentao project form now follows the requested layout: URL on its own row, the managed-directory hint directly below it, username and password side by side, then the product name.
-- Verified against the live Zentao instance with 16 synced requirements and a generated behavior-first outline; regeneration preserved manual nodes and stable node IDs.
+- Verified against the live Zentao instance with a `practice-software-testing` product containing 24 imported requirements: project creation, live overview, behavior-first outline generation, scoped AI outline adjustment, AI direct write, AI chat generation, UI exploration, and manual UI recording all pass in the Windows Parallels end-to-end scenario.
+- Manual UI recording now guarantees that a recorded chapter includes at least one captured operation screenshot, keeping the generated guide visually verifiable even when the model omits image references.
+- The Windows ZenTao scenario now uses model-assisted intent matching (with deterministic scoring fallback) to pick the best outline node for each generation mode, renames successful nodes with `(direct write)`, `(chat)`, `(explore)`, and `(record)` suffixes, and fails with an explicit missing-mode list instead of reporting a partial run as complete.
 - Projects can now use either a local project directory (default) or a Zentao product as their source.
 - Zentao projects are created from the product name, with automatic pinyin-based project codes (`<product_pinyin>_<UDocs project ID>`) and a managed directory under `~/udocs/projects`.
 - The Zentao adapter supports API 1.0 and 2.0, prefers 2.0 when available, and falls back to 1.0 without treating authentication failures as version fallback.
