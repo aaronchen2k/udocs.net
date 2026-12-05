@@ -34,7 +34,7 @@ Get the latest installers from **[GitHub Releases](https://github.com/aaronchen2
 
 Each `.zip` contains the platform installer. Windows and macOS builds are desktop apps; the Linux package is a `.deb` for Debian-based distributions.
 
-> The current release ships **0.1.5 on Windows, macOS, and Linux**.
+> The current release ships **0.1.6 on Windows, macOS, and Linux**.
 
 ## How It Works
 
@@ -57,6 +57,12 @@ UDocs is built from a Rust `serve` backend, a Next.js console, a Tauri desktop c
 - A local Chrome/Chromium installation for browser-based UI exploration
 
 ## Changelog
+
+### 2026-12-05 — Single-node transcription drafts (v0.1.6)
+
+- Outline nodes can now be transcribed individually into the twin project. The translated title, summary, and body are kept as a draft, and screenshot refresh runs only for that chapter; the target node is overwritten only after the user chooses **Apply draft**. If screenshot refresh is terminated midway, the draft is discarded and the target node keeps its original content.
+- Reopening the same action while a twin-project screenshot refresh is running attaches to the existing session over WebSocket instead of starting a duplicate job; the dialog shows the node being transcribed and can terminate the screenshot refresh independently.
+- Published the updated Chinese and English help sites to `cn.udocs.net` and `en.udocs.net`, and released the 0.1.6 desktop packages for macOS, Windows, and Linux.
 
 ### 2026-12-05 — Website Zentao capability copy (vNext)
 
