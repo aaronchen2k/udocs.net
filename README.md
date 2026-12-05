@@ -58,17 +58,23 @@ UDocs is built from a Rust `serve` backend, a Next.js console, a Tauri desktop c
 
 ## Changelog
 
+### 2026-12-05 — Sidebar hierarchy indentation (v0.1.6)
+
+- Nested documentation sidebar levels now indent progressively at 32, 48, and 64 pixels, keeping deep outline sections visually distinct instead of aligning like siblings.
+- Rebuilt the shared `agent-udocs` execution agent as 0.2.20 and republished it to the CDN so exported help sites use the corrected sidebar styling.
+- Republished the complete Chinese and English documentation sites, including the website homepage, `/docs/` user guides, and blog, and published the 0.1.6 desktop installers for Windows, macOS (Apple Silicon and Intel), and Linux.
+
 ### 2026-12-05 — Single-node transcription drafts (v0.1.6)
 
 - Outline nodes can now be transcribed individually into the twin project. The translated title, summary, and body are kept as a draft, and screenshot refresh runs only for that chapter; the target node is overwritten only after the user chooses **Apply draft**. If screenshot refresh is terminated midway, the draft is discarded and the target node keeps its original content.
 - Reopening the same action while a twin-project screenshot refresh is running attaches to the existing session over WebSocket instead of starting a duplicate job; the dialog shows the node being transcribed and can terminate the screenshot refresh independently.
 - Published the updated Chinese and English help sites to `cn.udocs.net` and `en.udocs.net`, and released the 0.1.6 desktop packages for macOS, Windows, and Linux.
 
-### 2026-12-05 — Website Zentao capability copy (vNext)
+### 2026-12-05 — Website Zentao capability copy (v0.1.6)
 
 - The Chinese and English homepage “Read project materials” feature now mentions reading requirements from the Zentao project management system; the FAQ now asks which project management and SDD tools are supported and lists Zentao alongside OpenSpec, Spec Kit, Comet, and Superpowers. Both sites were republished to cn.udocs.net and en.udocs.net.
 
-### 2026-12 — Zentao project integration (vNext)
+### 2026-12 — Zentao project integration (v0.1.6)
 
 - The project overview now reads Zentao products and requirements live from the Zentao API, showing the product, API version, account mask, sync status, and requirement list; local projects still read from disk. Zentao projects automatically recreate their managed directories when local disk content is missing. API failures keep the overview usable and show a targeted error.
 - Every server-side outbound HTTP request is recorded in `~/udocs/logs/outbound.log` with request/response status and elapsed time. URLs are redacted for userinfo and token/password query values; request bodies, response bodies, and auth headers are never logged.
