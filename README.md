@@ -58,6 +58,11 @@ UDocs is built from a Rust `serve` backend, a Next.js console, a Tauri desktop c
 
 ## Changelog
 
+### 2026-12-06 — Homepage asset and source capability copy (vNext)
+
+- The Chinese and English hero titles now describe turning **project assets** into a publishable help site, rather than project materials.
+- The homepage capability label now states that UDocs understands SDD specs, Zentao requirements, and Office/Markdown files. Both complete sites were republished.
+
 ### 2026-12-05 — Download page version update (v0.1.6)
 
 - Updated the version shown for all four platforms on the Chinese and English download pages from `0.1.0 Beta` to `0.1.6 Beta`, then republished the complete sites.
