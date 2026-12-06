@@ -58,6 +58,16 @@ UDocs is built from a Rust `serve` backend, a Next.js console, a Tauri desktop c
 
 ## Changelog
 
+### 2026-12-06 — Mobile navigation and isolated third-party banner (vNext)
+
+- Mobile site headers now keep the brand and language switch on one row, with the primary navigation on a single swipeable row. Documentation and blog navigation items also stay on one line instead of collapsing into vertical text on narrow screens.
+- The DevHunt banner now runs inside an isolated iframe, so its Tailwind reset can no longer override homepage headings or other UDocs template styles. The banner remains visible, including in preview, static export, and published pages.
+
+### 2026-12-06 — Default UDocs brand mark (vNext)
+
+- Documentation headers now fall back to the same UDocs mark used in the homepage whenever a project has not uploaded an icon. The fallback is shared by preview, static export, and published sites; uploaded project icons and configured brand logos still take priority.
+- Republished the Chinese and English documentation sites, including the website homepages, `/docs/` user guides, and blogs. Desktop packages were not rebuilt.
+
 ### 2026-12-06 — English blog sync and blog language navigation (vNext)
 
 - Synced the English blog with the three corresponding Chinese articles, including localized body images and covers.
