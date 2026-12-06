@@ -58,6 +58,12 @@ UDocs is built from a Rust `serve` backend, a Next.js console, a Tauri desktop c
 
 ## Changelog
 
+### 2026-12-06 — English blog sync and blog language navigation (vNext)
+
+- Synced the English blog with the three corresponding Chinese articles, including localized body images and covers.
+- Added the opposite-language entry at the top of blog list and article pages. Article-page switches open the opposite blog list so mismatched article IDs cannot lead to a 404.
+- Republished the Chinese and English documentation sites; desktop packages were not rebuilt.
+
 ### 2026-12-06 — Default blog cover (vNext)
 
 - Blog cards without a custom cover now use a branded UDocs default cover in preview, static export, and published sites. The Chinese and English homepages, user guides, and blogs were republished; desktop packages were not rebuilt.
