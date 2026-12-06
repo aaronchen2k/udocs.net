@@ -34,7 +34,7 @@ Get the latest installers from **[GitHub Releases](https://github.com/aaronchen2
 
 Each `.zip` contains the platform installer. Windows and macOS builds are desktop apps; the Linux package is a `.deb` for Debian-based distributions.
 
-> The current release ships **0.1.6 on Windows, macOS, and Linux**.
+> The current release ships **0.1.7 on Windows, macOS, and Linux**.
 
 ## How It Works
 
@@ -58,80 +58,13 @@ UDocs is built from a Rust `serve` backend, a Next.js console, a Tauri desktop c
 
 ## Changelog
 
-### 2026-12-06 — Blog reverse-chronological order (vNext)
+### 2026-12-06 — UDocs 0.1.7 (v0.1.7)
 
-- The blog preview now orders published articles by publication time, newest first, matching the published site.
-
-### 2026-12-06 — Wider blog layout (vNext)
-
-- Blog lists, article details, and article bodies now use a 1280px maximum width for more comfortable reading on wide screens.
-
-### 2026-12-06 — Blog image width controls (vNext)
-
-- Select an image in the shared Markdown editor to set its width to Original, 25%, 50%, 75%, or 100%. The width is stored in Markdown and applied consistently in the authoring preview, exported docs, and published blog articles, without exposing the internal width marker as a tooltip.
-
-### 2026-12-06 — Compact blog cover editor (vNext)
-
-- The blog cover preview now uses a compact fixed width, with the replace-image control to its right. The cover column is narrower so the title and summary fields keep a comfortable width.
-
-### 2026-12-06 — Blog image preview path fix (vNext)
-
-- Blog article bodies and cover images now resolve both `udocs-asset/...` and leading-slash `/udocs-asset/...` references, so pasted images no longer 404 in the preview site.
-
-### 2026-12-06 — Website navigation and blog language entry (vNext)
-
-- The project website navigation now labels the docs entry **Docs** and adds a **Blog** link after it, both as plain text links without the green filled button.
-- Published blog index and article pages no longer receive an alternate-language link; blog headers keep the **Home** link when the project website is enabled.
-
-### 2026-12-06 — Blog detail and editor polish (vNext)
-
-- Blog article detail pages no longer repeat the cover image above the article body; covers remain on blog list cards in both authoring preview and published sites.
-- The blog body editor now scrolls with the mouse wheel. Its flex sizing had collapsed the inner scroll area, leaving only keyboard scrolling available.
-- The blog header now includes a **Home** link whenever the project has a website, and blog pages continue to hide the language switcher.
-
-### 2026-12-06 — Outline requirement source badges (vNext)
-
-- Outline rows now show a compact link badge with the number of associated requirement sources. Hovering the badge previews the first two source headings or stable keys.
-
-### 2026-12-06 — Published blog detail width fix (vNext)
-
-- Published blog article bodies now use the full article width at every breakpoint. Wide screens no longer shift the body away from the article header, narrow screens no longer clip content, and the exported page matches the authoring preview.
-
-### 2026-12-06 — Blog image editing (vNext)
-
-- Blog articles now use the shared documentation Markdown editor, with pasted and uploaded inline images.
-- The blog dialog adds a cover image field with paste, upload, drag-and-drop, URL entry, and removal, matching the website image field.
-- Preview and publishing resolve `udocs-asset/...` images to `website-assets/...`, including cover images; docs-only exports copy the referenced assets. Existing articles without a cover keep the dark placeholder.
-
-### 2026-12-06 — Layered website template styles (vNext)
-
-- Website template CSS is now split into shared styles and a `classic` template source, then bundled into one layered stylesheet for publishing. User global CSS remains unlayered inline CSS, so ordinary declarations override template rules without automatic `!important`; the editor preview, site preview, and published pages share the same template source.
-
-### 2026-12-06 — Global stylesheet editor focus fix (vNext)
-
-- **Global styles** now opens a dedicated CSS panel instead of the full page properties list. Editing the stylesheet keeps keyboard focus and caret position while changes render live.
-
-### 2026-12-06 — Global stylesheet editing (vNext)
-
-- The website editor now adds a **Global styles** item below **Global properties**. Open it to write site-wide CSS that appears immediately in the editor preview and applies to every page in the site preview and published static site. Existing website data remains compatible, and AI page rewrites preserve the custom stylesheet.
-
-### 2026-12-06 — Stable outline and requirement identities (vNext)
-
-- Outline nodes now keep a permanent UID across regeneration and title changes. SDD and Zentao requirement sources use stable keys plus independent content fingerprints, so inserting a section no longer shifts later requirement IDs.
-- Project and scoped outline generation can cite known requirement sources, and generated chapters retain their provenance. Existing `udocs` and `udocs_en` file-backed document data remains readable; obsolete outline and chapter database tables were removed.
-
-### 2026-12-06 — Chinese homepage hero copy refinement (vNext)
-
-- Refined the Chinese homepage eyebrow and hero description to emphasize understanding SDD specs, Zentao requirements, Office, and Markdown project assets, plus one-stop generation of product homepages, help documentation, and technical blogs through batch direct writing, UI exploration, and AI chat.
-
-### 2026-12-06 — Homepage hero title refinement (vNext)
-
-- Changed the Chinese and English homepage hero titles to “让用户文档自动对齐研发资产” and “Automatically align user documentation with engineering assets”.
-
-### 2026-12-06 — Homepage asset and source capability copy (vNext)
-
-- The Chinese and English hero titles now describe turning **project assets** into a publishable help site, rather than project materials.
-- The homepage capability label now states that UDocs understands SDD specs, Zentao requirements, and Office/Markdown files. Both complete sites were republished.
+- Added a **Global styles** editor under website **Global properties**. Custom CSS applies live to the editor preview, site preview, and every published page, while existing website data and AI page rewrites remain compatible. Template CSS is bundled separately and layered, so ordinary user rules override template styles without automatic `!important`.
+- Improved the blog experience: 1280px reading width, newest-first ordering, Markdown image editing with selectable widths and cover images, deduplicated cover display, and consistent image paths and body alignment across preview, export, and publishing.
+- Added stable outline and requirement identities: outline nodes now have permanent UIDs, while SDD and Zentao sources use stable keys and independent content fingerprints so inserted sections do not shift later requirement IDs. Existing `udocs` and `udocs_en` document data remains readable.
+- Updated the Chinese and English homepage copy to “Turn project assets into publishable help sites” and “Understand SDD specs, Zentao requirements, and file-based Office and Markdown materials”, then republished both complete sites and all four 0.1.7 installers.
+- Blog cover layout, navigation entries, image preview paths, publish detail alignment, and other small refinements and bug fixes.
 
 ### 2026-12-05 — Download page version update (v0.1.6)
 
