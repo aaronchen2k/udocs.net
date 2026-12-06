@@ -58,6 +58,10 @@ UDocs is built from a Rust `serve` backend, a Next.js console, a Tauri desktop c
 
 ## Changelog
 
+### 2026-12-06 — Default blog cover (vNext)
+
+- Blog cards without a custom cover now use a branded UDocs default cover in preview, static export, and published sites. The Chinese and English homepages, user guides, and blogs were republished; desktop packages were not rebuilt.
+
 ### 2026-12-06 — UDocs 0.1.7 (v0.1.7)
 
 - Added a **Global styles** editor under website **Global properties**. Custom CSS applies live to the editor preview, site preview, and every published page, while existing website data and AI page rewrites remain compatible. Template CSS is bundled separately and layered, so ordinary user rules override template styles without automatic `!important`.
